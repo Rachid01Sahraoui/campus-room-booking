@@ -27,6 +27,10 @@ Conventions de lecture :
 | 18/12/2026 | Codex | #17 · Recette Chrome | Chrome et MockMvc | Non chronométré | Vérification visuelle et assertion sur les cases | 0 case occupée au lieu de 6, malgré la présence du nom | Index typé par salle puis heure. Chrome confirme la libération après annulation. |
 | 18/12/2026 | Codex + OpenCode | Étape 5 | Retro Campus | Temps humain non renseigné | Revue des traces, rapport et démonstration | Horloge répétée et références incomplètes | [Rétrospective](retro.md) et annotation commune de test |
 
+## Répétition technique du filtre
+
+Le 18 décembre, Codex a rejoué les deux versions de CR-01 dans une copie isolée. Deux échecs avant modification, puis deux réussites après recompilation complète. La première tentative de recompilation incrémentale gardait les anciennes classes. La répétition de dix minutes par l’équipe reste à faire.
+
 ## Durées des échanges OpenCode après le premier point de sauvegarde
 
 Mesures tirées des horodatages du premier message et du dernier événement de chaque échange. Elles incluent les pauses éventuelles. La durée de réalisation de chaque fonctionnalité est distincte.
