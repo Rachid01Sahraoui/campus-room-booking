@@ -1,5 +1,11 @@
 package edu.campus.booking.room;
 
-import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.Optional;
+import jakarta.persistence.LockModeType;
+import org.springframework.data.jpa.repository.*;
 
-public interface Rooms extends JpaRepository<Room, Long> {}
+public interface Rooms extends JpaRepository<Room, Long> {
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select r from Room r where r.id = :id")
+    Optional<Room> lockRoom(long id);
+}
