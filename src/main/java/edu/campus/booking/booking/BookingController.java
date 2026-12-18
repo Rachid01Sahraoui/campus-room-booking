@@ -23,4 +23,12 @@ record BookingController(BookingService service, Bookings bookings, Clock clock)
         model.addAttribute("history", bookings.findByOwnerIdOrderByDayOfUseDescStartsDesc(user.id()));
         return "history";
     }
+
+    @PostMapping("/bookings/{id}/cancel")
+    String cancel(@PathVariable long id, @ModelAttribute("viewer") User user,
+                  @RequestParam(defaultValue="false") boolean confirm, RedirectAttributes redirect) {
+        service.cancel(user, id, confirm);
+        redirect.addFlashAttribute("notice", "Booking cancelled. The slot is available again.");
+        return "redirect:/my-bookings";
+    }
 }

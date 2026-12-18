@@ -33,4 +33,17 @@ public class BookingService {
             throw new ResponseStatusException(CONFLICT, "This room is already booked. Choose another slot.");
         bookings.save(new Booking(room, viewer, day, start, end, now));
     }
+
+    @Transactional
+    public void cancel(User user, long id, boolean confirmed) {
+        if (!confirmed) throw new ResponseStatusException(BAD_REQUEST, "Confirm cancellation first.");
+        var booking = bookings.findLockedById(id)
+            .orElseThrow(() -> new ResponseStatusException(NOT_FOUND, "Unknown booking."));
+        if (!booking.ownedBy(user))
+            throw new ResponseStatusException(FORBIDDEN, "You can only cancel your own bookings.");
+        var now = LocalDateTime.now(clock);
+        if (!booking.cancellable(now))
+            throw new ResponseStatusException(CONFLICT, "Only upcoming bookings can be cancelled.");
+        booking.cancel(now);
+    }
 }

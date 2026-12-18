@@ -18,6 +18,10 @@
 <strong th:text="|${b.starts}–${b.ends} · ${b.phase(now)}|"></strong>
 <p th:text="|${b.status} · Created ${#temporals.format(b.createdAt,'yyyy-MM-dd HH:mm')}|"></p>
 <p th:if="${b.cancelledAt != null}" th:text="|Cancelled ${#temporals.format(b.cancelledAt,'yyyy-MM-dd HH:mm')}|"></p>
+<form th:if="${b.cancellable(now)}" method="post" th:action="@{/bookings/{id}/cancel(id=${b.id})}">
+<label><input type="checkbox" required="required" name="confirm" value="true"/> Confirm cancellation</label>
+<button>Cancel booking</button>
+</form>
 </section>
 </main>
 </body>
