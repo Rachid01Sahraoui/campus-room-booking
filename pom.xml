@@ -11,8 +11,8 @@
 	<groupId>edu.campus</groupId>
 	<artifactId>booking</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
-	<description/>
+	<name>booking</name>
+	<description>Campus Room Booking Application</description>
 	<url/>
 	<licenses>
 		<license/>

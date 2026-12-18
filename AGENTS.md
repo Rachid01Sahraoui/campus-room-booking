@@ -1,15 +1,19 @@
 # AGENTS.md
 
-## Agent skills
+Campus Room Booking Application — Spring Boot 4.2.1, Java 21 (cible), Thymeleaf, Spring Data JPA, H2.
 
-### Issue tracker
+## Commandes
+- Vérifier : `.\mvnw.cmd verify` (Linux/macOS : `./mvnw verify`).
+- Démarrer : `.\mvnw.cmd spring-boot:run`.
 
-Issues and specs live as GitHub issues in `Rachid01Sahraoui/campus-room-booking`, managed with the `gh` CLI. See `docs/agents/issue-tracker.md`.
+## Conventions
+- Utiliser les imports `jakarta.*`.
+- Organiser le code par fonctionnalité.
+- Respecter `GLOSSARY.md` et `docs/adr/` lorsqu'ils existeront.
+- TDD : écrire un test en échec avant chaque nouvelle fonctionnalité.
+- Exécuter Maven `verify` avant chaque commit.
+- Ne jamais supprimer ni affaiblir un test existant sans autorisation.
 
-### Triage labels
-
-The five canonical triage roles use their default label strings (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
-
-### Domain docs
-
-Single-context: one `GLOSSARY.md` at the repo root plus `docs/adr/`. See `docs/agents/domain.md`.
+## Agent skills (Matt Pocock)
+- Issue tracker GitHub (`gh`) : `docs/agents/issue-tracker.md` ; labels de triage : `docs/agents/triage-labels.md`.
+- Documentation de domaine et ADR : `docs/agents/domain.md`.
