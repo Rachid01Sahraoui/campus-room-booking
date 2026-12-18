@@ -2,7 +2,7 @@
 
 ## Contexte
 
-Sans borne de durée, une même **Booking** pourrait accaparer une **Room** sur toute l'amplitude d'ouverture, ou être d'une longueur dégénérée. Nous avons décidé que la durée d'une **Booking** — différence entre `endTime` et `startTime` de son **Time Slot** — est comprise entre 30 minutes et 4 heures (240 minutes), bornes incluses, et qu'elle est un multiple de 30 minutes conformément à la **Time Slot Granularity**. Les durées autorisées sont donc 30 min, 1 h, 1 h 30, 2 h, 2 h 30, 3 h, 3 h 30 et 4 h. Ces limites s'appliquent de manière identique aux **Student** et aux **Staff**, ainsi qu'aux **Standard Room** et aux **Special Room**, sans exception dans le périmètre initial. Une durée valide ne dispense d'aucune autre règle : **Opening Hours**, **Time Slot Granularity**, absence de **Booking Conflict**, début strictement futur et autorisation de réserver la salle. L'interface ne propose que des heures de fin compatibles avec l'heure de début, la durée maximale et l'heure de fermeture, et affiche un message explicite lorsque la durée est invalide. Le serveur vérifie systématiquement la durée avant d'enregistrer et refuse toute demande non conforme sans modifier les données existantes. La limite de 4 heures s'applique à chaque **Booking** individuelle ; les réservations multiples, les quotas journaliers et le cumul de réservations consécutives par un même **User** feront l'objet d'une décision séparée.
+Sans borne de durée, une même **Booking** pourrait accaparer une **Room** sur toute l'amplitude d'ouverture, ou être d'une longueur dégénérée. Nous avons décidé que la durée d'une **Booking** — différence entre `endTime` et `startTime` de son **Time Slot** — est comprise entre 30 minutes et 4 heures (240 minutes), bornes incluses, et qu'elle est un multiple de 30 minutes conformément à la **Time Slot Granularity**. Les durées autorisées sont donc 30 min, 1 h, 1 h 30, 2 h, 2 h 30, 3 h, 3 h 30 et 4 h. Ces limites s'appliquent de manière identique aux **Student** et aux **Staff**, ainsi qu'aux **Standard Room** et aux **Special Room**, sans exception dans le périmètre initial. Une durée valide ne dispense d'aucune autre règle : **Opening Hours**, **Time Slot Granularity**, absence de **Booking Conflict**, début strictement futur et autorisation de réserver la salle. L'interface ne propose que des heures de fin compatibles avec l'heure de début, la durée maximale et l'heure de fermeture, et affiche un message explicite lorsque la durée est invalide. Le serveur vérifie systématiquement la durée avant d'enregistrer et refuse toute demande non conforme sans modifier les données existantes. La limite de 4 heures s'applique à chaque **Booking** individuelle ; les réservations multiples, les quotas journaliers et le cumul de réservations consécutives par un même **User** sont traités dans la section « Réservations multiples et quotas » ci-dessous, retenue comme hypothèse de travail à relire par l'équipe.
 
 ## Considered Options
 
@@ -17,7 +17,18 @@ Sans borne de durée, une même **Booking** pourrait accaparer une **Room** sur 
 - Une durée de 30 minutes comme de 4 heures est acceptée ; une durée de 15 minutes, 45 minutes, 4 h 30 ou 0 minute est refusée.
 - Les bornes de durée se combinent avec les **Opening Hours** : une réservation de 4 heures commençant à 17 h est refusée parce qu'elle dépasserait 20 h, même si sa durée est valide.
 - Les **Staff** ne bénéficient d'aucune dérogation de durée, y compris dans une **Special Room**.
-- Les quotas par utilisateur (nombre de réservations, cumul de créneaux consécutifs) sont explicitement hors de cette décision et restent à trancher.
+- Les quotas par utilisateur et le cumul de réservations sont régis par l'hypothèse de travail ci-dessous.
+
+## Réservations multiples et quotas (hypothèse de travail, Q11)
+
+À relire par l'équipe : aucune décision définitive n'est encore prise sur les réservations multiples. L'hypothèse de travail retenue est l'absence de quota journalier et de plafond cumulé de durée par **User**. Un même **User** peut donc créer plusieurs **Booking** le même jour, y compris des créneaux consécutifs dans la même **Room** ou dans des **Room** différentes, sous réserve des règles déjà validées : durée maximale de 4 heures par **Booking**, absence de **Booking Conflict** sur une même **Room**, **Opening Hours**, **Time Slot Granularity**, début strictement futur, limite d'anticipation de J+30 et autorisation de réserver la salle.
+
+Alternatives rejetées à ce stade :
+
+- **Quota journalier maximal de 8 heures cumulées par User** : rejeté faute de besoin exprimé dans le brief, et susceptible de gêner des usages légitimes.
+- **Interdiction d'enchaîner deux Booking consécutives dans la même Room pour un même User** : rejetée pour la même raison, et non demandée.
+
+Conséquences de l'hypothèse : aucun plafond cumulé n'est contrôlé côté serveur ni affiché dans l'interface ; si un abus apparaît, un quota pourra être décidé séparément.
 
 ## Cas limites
 
