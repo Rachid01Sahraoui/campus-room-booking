@@ -41,11 +41,12 @@ record Schedule(Rooms rooms, Clock clock, Bookings bookings) {
         model.addAttribute("times", Slots.times());
         var active = bookings.active(day);
         model.addAttribute("occupied", active);
-        var taken = new java.util.HashSet<String>();
+        var taken = new java.util.HashMap<Long, java.util.Set<LocalTime>>();
+        for (var r : all) taken.put(r.getId(), new java.util.HashSet<>());
         for (var b : active)
             for (var t : Slots.times())
                 if (b.overlaps(b.getRoom().getId(), t, t.plusMinutes(30)))
-                    taken.add(b.getRoom().getId() + "/" + t);
+                    taken.get(b.getRoom().getId()).add(t);
         model.addAttribute("taken", taken);
         if (start != null) {
             if (room == null || visible.isEmpty() || (visible.getFirst().isRestricted() && !viewer.staff())) throw invalid();

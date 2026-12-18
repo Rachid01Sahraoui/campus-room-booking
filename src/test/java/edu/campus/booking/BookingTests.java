@@ -32,6 +32,9 @@ class BookingTests {
         mvc.perform(request(2,"10:00","12:00")).andExpect(status().is3xxRedirection());
         mvc.perform(get("/schedule").param("date","2027-01-05"))
             .andExpect(content().string(containsString("Lina · 10:00–12:00")))
+            .andExpect(xpath("//section[h2='Atlas']//span[@class='busy']").nodeCount(6))
+            .andExpect(xpath("//section[h2='Atlas']//a[text()='10:00']").doesNotExist())
+            .andExpect(xpath("//section[h2='Atlas']//a[text()='13:00']").exists())
             .andExpect(content().string(not(containsString("@example.com"))));
         var session = new MockHttpSession();
         mvc.perform(post("/identity").session(session).param("id","3"));
