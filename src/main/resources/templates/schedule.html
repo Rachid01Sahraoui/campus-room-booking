@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Campus · Room Schedule</title>
+  <link rel="stylesheet" href="/campus.css"/>
+</head>
+<body>
+<header><a class="brand" href="/">◩ Campus</a></header>
+<main>
+<h1>Room Schedule</h1>
+<p th:if="${rooms.isEmpty()}">No rooms available.</p>
+<section th:each="r : ${rooms}">
+<h2 th:text="${r.name}"></h2>
+<span th:text="|${r.building} · ${r.capacity} seats|"></span>
+<span class="restricted" th:if="${r.restricted}">Staff Only</span>
+</section>
+</main>
+</body>
+</html>

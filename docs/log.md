@@ -16,3 +16,4 @@ Conventions de lecture :
 | 18/12/2026 | Codex + OpenCode | Étape 1 — [suite du cadrage](grilling/session-1-suite.md) | DeepSeek V4.1 Flash | Durée humaine non relevée | Q11 à Q14 | Choix délégués à revoir | ADR 0006 et 0011 |
 | 18/12/2026 | Codex + OpenCode | Étape 2 | DeepSeek V4.1 Flash | Non chronométré | Spécification #1 | Relecture humaine en attente | Six récits utilisateur |
 | 18/12/2026 | Codex + OpenCode | Étape 3 | DeepSeek V4.1 Flash | Non chronométré | Découpage et dépendances | Périmètre T2 précisé | Tickets #2 à #7 |
+| 18/12/2026 | Codex + OpenCode | T1 · #2 | DeepSeek V4.1 Flash (conseil), Codex (implémentation) | Non chronométré | Catalogue H2 sur la page accueil | GET / en échec 404 avant le contrôleur. MockMvc vérifie salles, capacité et indicateur Staff Only. | Maven verify et revue automatisée, validation humaine à compléter |
