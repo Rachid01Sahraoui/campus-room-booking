@@ -16,4 +16,11 @@ record BookingController(BookingService service, Bookings bookings, Clock clock)
         redirect.addFlashAttribute("notice", "Room booked for " + date + " · " + start + "–" + end);
         return "redirect:/schedule?date=" + date;
     }
+
+    @GetMapping("/my-bookings")
+    String history(@ModelAttribute("viewer") User user, org.springframework.ui.Model model) {
+        model.addAttribute("now", LocalDateTime.now(clock));
+        model.addAttribute("history", bookings.findByOwnerIdOrderByDayOfUseDescStartsDesc(user.id()));
+        return "history";
+    }
 }
