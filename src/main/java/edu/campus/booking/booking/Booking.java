@@ -51,4 +51,16 @@ public class Booking {
         if (dayOfUse.atTime(starts).isAfter(now)) return "Upcoming";
         return dayOfUse.atTime(ends).isAfter(now) ? "In progress" : "Past";
     }
+
+    boolean ownedBy(User user) { return user.id() == ownerId; }
+
+    public boolean cancellable(LocalDateTime now) {
+        return status == Status.ACTIVE && dayOfUse.atTime(starts).isAfter(now);
+    }
+
+    void cancel(LocalDateTime now) {
+        if (!cancellable(now)) throw new IllegalStateException("Not cancellable");
+        cancelledAt = now;
+        status = Status.CANCELLED;
+    }
 }
