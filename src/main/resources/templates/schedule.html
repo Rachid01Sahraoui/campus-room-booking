@@ -7,7 +7,15 @@
   <link rel="stylesheet" href="/campus.css"/>
 </head>
 <body>
-<header><a class="brand" href="/">◩ Campus</a></header>
+<header th:fragment="bar"><a class="brand" href="/">◩ Campus</a>
+<form method="post" action="/identity">
+<label>Demo user
+<select name="id">
+<option th:each="u : ${people}" th:value="${u.id}" th:selected="${u == viewer}" th:text="${u.label()}"></option>
+</select></label>
+<button>Switch</button>
+</form>
+</header>
 <main>
 <h1>Room Schedule</h1>
 <p th:if="${rooms.isEmpty()}">No rooms available.</p>
@@ -15,6 +23,7 @@
 <h2 th:text="${r.name}"></h2>
 <span th:text="|${r.building} · ${r.capacity} seats|"></span>
 <span class="restricted" th:if="${r.restricted}">Staff Only</span>
+<small th:if="${r.restricted and !viewer.staff()}">View only</small>
 </section>
 </main>
 </body>
