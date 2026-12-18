@@ -18,12 +18,38 @@
 </header>
 <main>
 <h1>Room Schedule</h1>
+<p>Campus time · Casablanca &#160; / &#160; Mon–Sat · 08:00–20:00 &#160; / &#160; Book up to 30 days ahead</p>
+<form action="/schedule">
+<label>Day
+<select name="date"><option th:each="d : ${dates}" th:value="${d}" th:selected="${d == day}" th:text="${#temporals.format(d,'EEE dd MMM yyyy')}"></option></select></label>
+<label>Room
+<select name="room"><option value="">All rooms</option>
+<option th:each="r : ${catalogue}" th:value="${r.id}" th:selected="${r.id == selected}" th:text="${r.name}"></option></select></label>
+<button>Show schedule</button>
+</form>
+<section id="reserve" th:if="${chosen != null}">
+<h2 th:text="|${chosen.name} · ${day} at ${start}|"></h2>
+<form action="/bookings" method="post">
+<input type="hidden" name="room" th:value="${chosen.id}"/>
+<input type="hidden" name="date" th:value="${day}"/>
+<input type="hidden" name="start" th:value="${start}"/>
+<label>Ends at <select name="end"><option th:each="e : ${ends}" th:text="${e}"></option></select></label>
+<a href="/">Back</a>
+</form>
+</section>
 <p th:if="${rooms.isEmpty()}">No rooms available.</p>
-<section th:each="r : ${rooms}">
+<section class="room" th:each="r : ${rooms}">
 <h2 th:text="${r.name}"></h2>
 <span th:text="|${r.building} · ${r.capacity} seats|"></span>
 <span class="restricted" th:if="${r.restricted}">Staff Only</span>
 <small th:if="${r.restricted and !viewer.staff()}">View only</small>
+<div class="slots">
+<th:block th:each="t : ${times}">
+<a th:if="${day.atTime(t).isAfter(now) and (!r.restricted or viewer.staff())}"
+   th:href="@{/schedule(date=${day},room=${r.id},start=${t})}+'#reserve'" th:text="${t}"></a>
+<span th:unless="${day.atTime(t).isAfter(now) and (!r.restricted or viewer.staff())}" th:text="${t}"></span>
+</th:block>
+</div>
 </section>
 </main>
 </body>
