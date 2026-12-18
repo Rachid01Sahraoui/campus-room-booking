@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Book a room · Campus Room Booking</title>
+	<link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+
+<header class="topbar">
+	<div class="topbar-inner">
+		<a class="brand" th:href="@{/bookings}">
+			<span class="brand-mark" aria-hidden="true"></span>
+			Campus Room Booking
+		</a>
+	</div>
+</header>
+
+<main class="page">
+	<section class="intro">
+		<h1>Book a room</h1>
+		<p>Pick a room, choose a time and keep it. No double bookings, no guessing who has the key.</p>
+	</section>
+
+	<div class="alert alert-success" role="status" th:if="${successMessage}" th:text="${successMessage}"></div>
+	<div class="alert alert-error" role="alert" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+	<div class="layout">
+
+		<section class="card">
+			<h2>New booking</h2>
+
+			<form method="post" th:action="@{/bookings}" th:object="${request}" novalidate>
+
+				<div class="alert alert-error" role="alert" th:if="${#fields.hasGlobalErrors()}">
+					<p th:each="message : ${#fields.globalErrors()}" th:text="${message}"></p>
+				</div>
+
+				<div class="field">
+					<label for="roomId">Room</label>
+					<select id="roomId" th:field="*{roomId}" th:errorclass="is-invalid">
+						<option value="">Choose a room…</option>
+						<option th:each="room : ${rooms}" th:value="${room.id}"
+								th:text="${room.restricted}
+									? |${room.name} · ${room.building} · ${room.capacity} seats · staff only|
+									: |${room.name} · ${room.building} · ${room.capacity} seats|">
+						</option>
+					</select>
+					<p class="field-error" th:if="${#fields.hasErrors('roomId')}" th:errors="*{roomId}"></p>
+				</div>
+
+				<div class="field-row">
+					<div class="field">
+						<label for="date">Date</label>
+						<input type="date" id="date" th:field="*{date}" th:errorclass="is-invalid">
+						<p class="field-error" th:if="${#fields.hasErrors('date')}" th:errors="*{date}"></p>
+					</div>
+					<div class="field">
+						<label for="startTime">From</label>
+						<input type="time" id="startTime" th:field="*{startTime}" th:errorclass="is-invalid">
+						<p class="field-error" th:if="${#fields.hasErrors('startTime')}" th:errors="*{startTime}"></p>
+					</div>
+					<div class="field">
+						<label for="endTime">To</label>
+						<input type="time" id="endTime" th:field="*{endTime}" th:errorclass="is-invalid">
+						<p class="field-error" th:if="${#fields.hasErrors('endTime')}" th:errors="*{endTime}"></p>
+					</div>
+				</div>
+
+				<div class="field">
+					<label for="bookerName">Your name</label>
+					<input type="text" id="bookerName" th:field="*{bookerName}" autocomplete="name"
+						   placeholder="e.g. Ada Lovelace" th:errorclass="is-invalid">
+					<p class="field-error" th:if="${#fields.hasErrors('bookerName')}" th:errors="*{bookerName}"></p>
+				</div>
+
+				<div class="field">
+					<label for="bookerEmail">Email</label>
+					<input type="email" id="bookerEmail" th:field="*{bookerEmail}" autocomplete="email"
+						   placeholder="you@campus.edu" th:errorclass="is-invalid">
+					<p class="field-error" th:if="${#fields.hasErrors('bookerEmail')}" th:errors="*{bookerEmail}"></p>
+				</div>
+
+				<div class="field">
+					<label for="role">Booking as</label>
+					<select id="role" th:field="*{role}" th:errorclass="is-invalid">
+						<option th:each="option : ${roles}" th:value="${option}"
+								th:text="${option.label}"></option>
+					</select>
+					<p class="hint">Some rooms are reserved for staff.</p>
+					<p class="field-error" th:if="${#fields.hasErrors('role')}" th:errors="*{role}"></p>
+				</div>
+
+				<button type="submit" class="btn btn-primary">Book this room</button>
+			</form>
+		</section>
+
+		<section class="card">
+			<div class="card-head">
+				<h2>
+					Booked on
+					<span th:text="${#temporals.format(date, 'EEE d MMM yyyy')}"></span>
+				</h2>
+				<form method="get" th:action="@{/bookings}" class="day-picker">
+					<label for="day" class="sr-only">Day to show</label>
+					<input type="date" id="day" name="date" th:value="${date}">
+					<button type="submit" class="btn btn-quiet">Show</button>
+				</form>
+			</div>
+
+			<p class="empty" th:if="${#lists.isEmpty(bookings)}">Nothing booked yet. The whole day is free.</p>
+
+			<ul class="bookings" th:unless="${#lists.isEmpty(bookings)}">
+				<li th:each="booking : ${bookings}">
+					<div class="booking-info">
+						<span class="slot"
+							  th:text="|${#temporals.format(booking.startTime, 'HH:mm')} – ${#temporals.format(booking.endTime, 'HH:mm')}|"></span>
+						<span class="room-name" th:text="${booking.room.name}"></span>
+						<span class="booker" th:text="${booking.bookerName}"></span>
+					</div>
+					<form method="post" th:action="@{/bookings/{id}/cancel(id=${booking.id})}">
+						<button type="submit" class="btn btn-quiet">Cancel</button>
+					</form>
+				</li>
+			</ul>
+		</section>
+
+	</div>
+</main>
+
+</body>
+</html>
