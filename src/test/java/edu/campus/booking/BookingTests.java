@@ -13,6 +13,7 @@ import static org.hamcrest.Matchers.*;
 
 @SpringBootTest
 @AutoConfigureMockMvc
+@org.springframework.context.annotation.Import(FixedCampus.class)
 class BookingTests {
     @Autowired MockMvc mvc;
 
