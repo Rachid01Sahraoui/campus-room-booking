@@ -22,3 +22,8 @@ small{color:#596e6b}
 #reserve h2{margin-bottom:12px}
 @media(max-width:940px){.slots{grid-template-columns:repeat(6,1fr)}}
 @media(max-width:520px){.slots{grid-template-columns:repeat(4,1fr)} header{gap:12px} select{max-width:100%}}
+.slots .busy,.legend em{background:#ffe3d3;color:#80390e;font-style:normal}
+.legend{font-size:14px;color:#526765;margin-top:26px}
+.legend b,.legend em{padding:3px 8px;border-radius:5px}
+.legend b,section[role=status]{background:#def3ea;color:#09554f}
+.occupant{margin:10px 0 0;font-size:14px}

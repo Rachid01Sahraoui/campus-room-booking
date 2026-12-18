@@ -17,6 +17,7 @@
 </form>
 </header>
 <main>
+<section role="status" th:if="${notice}" th:text="${notice}"></section>
 <h1>Room Schedule</h1>
 <p>Campus time · Casablanca &#160; / &#160; Mon–Sat · 08:00–20:00 &#160; / &#160; Book up to 30 days ahead</p>
 <form action="/schedule">
@@ -34,9 +35,10 @@
 <input type="hidden" name="date" th:value="${day}"/>
 <input type="hidden" name="start" th:value="${start}"/>
 <label>Ends at <select name="end"><option th:each="e : ${ends}" th:text="${e}"></option></select></label>
-<a href="/">Back</a>
+<button>Book room</button> <a href="/">Back</a>
 </form>
 </section>
+<p class="legend">Select a free time · <b>Free</b> · <em>Booked</em> · Unavailable</p>
 <p th:if="${rooms.isEmpty()}">No rooms available.</p>
 <section class="room" th:each="r : ${rooms}">
 <h2 th:text="${r.name}"></h2>
@@ -44,12 +46,13 @@
 <span class="restricted" th:if="${r.restricted}">Staff Only</span>
 <small th:if="${r.restricted and !viewer.staff()}">View only</small>
 <div class="slots">
-<th:block th:each="t : ${times}">
-<a th:if="${day.atTime(t).isAfter(now) and (!r.restricted or viewer.staff())}"
+<th:block th:each="t : ${times}" th:with="busy=${taken.contains(r.id + '/' + t)},free=${!busy and day.atTime(t).isAfter(now) and (!r.restricted or viewer.staff())}">
+<a th:if="${free}"
    th:href="@{/schedule(date=${day},room=${r.id},start=${t})}+'#reserve'" th:text="${t}"></a>
-<span th:unless="${day.atTime(t).isAfter(now) and (!r.restricted or viewer.staff())}" th:text="${t}"></span>
+<span th:classappend="${busy} ? 'busy'" th:unless="${free}" th:text="${t}"></span>
 </th:block>
 </div>
+<p class="occupant" th:each="b : ${occupied}" th:if="${b.room.id == r.id}" th:text="${b.summary()}"></p>
 </section>
 </main>
 </body>

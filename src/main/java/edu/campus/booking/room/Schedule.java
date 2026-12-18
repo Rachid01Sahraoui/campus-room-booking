@@ -3,7 +3,7 @@ package edu.campus.booking.room;
 import java.time.*;
 import java.util.stream.IntStream;
 
-import edu.campus.booking.booking.Slots;
+import edu.campus.booking.booking.*;
 import edu.campus.booking.user.User;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 @Controller
-record Schedule(Rooms rooms, Clock clock) {
+record Schedule(Rooms rooms, Clock clock, Bookings bookings) {
     @GetMapping({"/", "/schedule"})
     String index(Model model, @ModelAttribute("viewer") User viewer,
                  @RequestParam(required=false) LocalDate date,
@@ -34,10 +34,19 @@ record Schedule(Rooms rooms, Clock clock) {
         model.addAttribute("day", day);
         model.addAttribute("now", now);
         model.addAttribute("times", Slots.times());
+        var active = bookings.active(day);
+        model.addAttribute("occupied", active);
+        var taken = new java.util.HashSet<String>();
+        for (var b : active)
+            for (var t : Slots.times())
+                if (b.overlaps(b.getRoom().getId(), t, t.plusMinutes(30)))
+                    taken.add(b.getRoom().getId() + "/" + t);
+        model.addAttribute("taken", taken);
         if (start != null) {
             if (room == null || (visible.getFirst().isRestricted() && !viewer.staff())) throw invalid();
             var ends = IntStream.rangeClosed(1, 8).mapToObj(i -> start.plusMinutes(i * 30L))
-                .filter(end -> Slots.valid(day, start, end, now)).toList();
+                .filter(end -> Slots.valid(day, start, end, now))
+                .filter(end -> active.stream().noneMatch(b -> b.overlaps(room, start, end))).toList();
             if (ends.isEmpty()) throw invalid();
             model.addAttribute("ends", ends);
             model.addAttribute("start", start);

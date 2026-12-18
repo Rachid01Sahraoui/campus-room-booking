@@ -1,0 +1,19 @@
+package edu.campus.booking.booking;
+
+import java.time.*;
+import edu.campus.booking.user.User;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+@Controller
+record BookingController(BookingService service, Bookings bookings, Clock clock) {
+    @PostMapping("/bookings")
+    String reserve(@ModelAttribute("viewer") User user, @RequestParam long room,
+                   @RequestParam LocalDate date, @RequestParam LocalTime start,
+                   @RequestParam LocalTime end, RedirectAttributes redirect) {
+        service.reserve(user, room, date, start, end);
+        redirect.addFlashAttribute("notice", "Room booked for " + date + " · " + start + "–" + end);
+        return "redirect:/schedule?date=" + date;
+    }
+}
