@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Campus · My Bookings</title>
+  <link rel="stylesheet" href="/campus.css"/>
+</head>
+<body>
+<header th:replace="~{schedule :: bar}"></header>
+<main>
+<h1>My Bookings</h1>
+<p th:text="|${viewer.name} · Casablanca time|"></p>
+<p role="status" th:if="${notice}" th:text="${notice}"></p>
+<section th:if="${history.isEmpty()}">No bookings yet. <a href="/">Explore rooms</a></section>
+<section th:each="b : ${history}">
+<h2 th:text="|${b.room.name} · ${b.dayOfUse}|"></h2>
+<strong th:text="|${b.starts}–${b.ends} · ${b.phase(now)}|"></strong>
+<p th:text="|${b.status} · Created ${#temporals.format(b.createdAt,'yyyy-MM-dd HH:mm')}|"></p>
+<p th:if="${b.cancelledAt != null}" th:text="|Cancelled ${#temporals.format(b.cancelledAt,'yyyy-MM-dd HH:mm')}|"></p>
+</section>
+</main>
+</body>
+</html>

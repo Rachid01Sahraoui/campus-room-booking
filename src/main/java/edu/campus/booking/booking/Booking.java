@@ -45,4 +45,10 @@ public class Booking {
     public boolean overlaps(long roomId, LocalTime start, LocalTime end) {
         return room.getId() == roomId && start.isBefore(ends) && end.isAfter(starts);
     }
+
+    public String phase(LocalDateTime now) {
+        if (status == Status.CANCELLED) return "Cancelled";
+        if (dayOfUse.atTime(starts).isAfter(now)) return "Upcoming";
+        return dayOfUse.atTime(ends).isAfter(now) ? "In progress" : "Past";
+    }
 }
