@@ -23,9 +23,9 @@ git worktree add --detach $demo 7fdbf56
 if ($LASTEXITCODE -ne 0) { throw "Création impossible" }
 Push-Location $demo
 git restore --source dd42569 -- src/test/java/edu/campus/booking/CapacityTests.java
-.\mvnw.cmd -Dtest=CapacityTests test
+.\mvnw.cmd clean "-Dtest=CapacityTests" test
 git restore --source dd42569 -- src/main
-.\mvnw.cmd -Dtest=CapacityTests test
+.\mvnw.cmd clean "-Dtest=CapacityTests" test
 Pop-Location
 ```
 
