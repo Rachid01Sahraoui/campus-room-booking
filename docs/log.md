@@ -4,7 +4,7 @@ Conventions de lecture :
 
 - **Duration** distingue la durée d'exécution affichée par l'agent de la durée totale du travail humain.
 - **To complete** signale une information non renseignée.
-- Aucun ticket GitHub n'a été créé pour ces sessions.
+- Les séances de préparation précèdent les tickets. Les temps OpenCode ci-dessous mesurent les échanges et excluent la réalisation par Codex.
 
 | Date       | Team members | Step / Ticket                                                        | Agent / Model                 | Duration                                                                                                  | Tasks performed                                                                                                                                                                   | Problems encountered | Result                                                                                                                                  |
 | ---------- | ------------ | -------------------------------------------------------------------- | ----------------------------- | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
@@ -25,3 +25,22 @@ Conventions de lecture :
 | 18/12/2026 | Codex + OpenCode | CR-01 · #15 | DeepSeek V4.1 Flash et Codex | Non chronométré | Clarification, filtre et tests | 2 échecs initiaux dans CapacityTests | Seuil inclusif et filtre facultatif. Demande simulée. |
 | 18/12/2026 | Codex | Contrôle T6 | Chrome et Maven | Non chronométré | Correction et vérification | La première CI de #14 a révélé que les tests utilisaient le temps réel | Horloge fixe importée, 10 tests réussis, parcours navigateur et largeur 390 px vérifiés |
 | 18/12/2026 | Codex | #17 · Recette Chrome | Chrome et MockMvc | Non chronométré | Vérification visuelle et assertion sur les cases | 0 case occupée au lieu de 6, malgré la présence du nom | Index typé par salle puis heure. Chrome confirme la libération après annulation. |
+| 18/12/2026 | Codex + OpenCode | Étape 5 | Retro Campus | Temps humain non renseigné | Revue des traces, rapport et démonstration | Horloge répétée et références incomplètes | [Rétrospective](retro.md) et annotation commune de test |
+
+## Durées des échanges OpenCode après le premier point de sauvegarde
+
+Mesures tirées des horodatages du premier message et du dernier événement de chaque échange. Elles incluent les pauses éventuelles. La durée de réalisation de chaque fonctionnalité est distincte.
+
+| Session | Temps écoulé |
+|---|---:|
+| Retro Campus | 34.6 s |
+| CR-01 filtre capacité | 34.9 s |
+| T6 Tests Campus | 4.9 s |
+| T5 Tests Campus | 5.2 s |
+| T4 Tests Campus | 5.3 s |
+| T3 Tests Campus | 3.4 s |
+| T2 Tests Campus | 4.4 s |
+| T1 Tests Campus | 3 s |
+| Tickets Campus | 100.8 s |
+| Spec Campus | 50.6 s |
+| Cadrage (suite Q11–Q14) | 115.8 s |
