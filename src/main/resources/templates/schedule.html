@@ -48,10 +48,10 @@
 <span class="restricted" th:if="${r.restricted}">Staff Only</span>
 <small th:if="${r.restricted and !viewer.staff()}">View only</small>
 <div class="slots">
-<th:block th:each="t : ${times}" th:with="busy=${taken.contains(r.id + '/' + t)},free=${!busy and day.atTime(t).isAfter(now) and (!r.restricted or viewer.staff())}">
+<th:block th:each="t : ${times}" th:with="busy=${taken[r.id].contains(t)},free=${!busy and day.atTime(t).isAfter(now) and (!r.restricted or viewer.staff())}">
 <a th:if="${free}"
    th:href="@{/schedule(date=${day},room=${r.id},start=${t},capacity=${minimum})}+'#reserve'" th:text="${t}"></a>
-<span th:classappend="${busy} ? 'busy'" th:unless="${free}" th:text="${t}"></span>
+<span th:title="${busy ? 'Booked' : 'Unavailable'}" th:classappend="${busy} ? 'busy'" th:unless="${free}" th:text="${t}"></span>
 </th:block>
 </div>
 <p class="occupant" th:each="b : ${occupied}" th:if="${b.room.id == r.id}" th:text="${b.summary()}"></p>
