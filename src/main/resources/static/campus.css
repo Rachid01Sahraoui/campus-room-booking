@@ -27,3 +27,4 @@ small{color:#596e6b}
 .legend b,.legend em{padding:3px 8px;border-radius:5px}
 .legend b,section[role=status]{background:#def3ea;color:#09554f}
 .occupant{margin:10px 0 0;font-size:14px}
+input[type=number]{width:6rem;padding:10px 12px;border:1px solid #bbcfc9;border-radius:9px;font:inherit}

@@ -28,3 +28,6 @@ Tests JUnit du métier (règles, bornes, horloge injectable) et tests web MockMv
 ## Points à relire (Q11–Q14)
 - **Q11** : aucun quota journalier ni plafond cumulé ; réservations multiples et consécutives autorisées.
 - **Q12–Q14 et H2 en mémoire** : hypothèses de l'ADR-0011.
+
+## Évolution simulée après la première version
+US2 inclut le [filtre facultatif de capacité minimale](change-request.md). Le nombre de participants reste hors du formulaire de réservation.

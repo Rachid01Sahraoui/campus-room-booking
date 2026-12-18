@@ -27,6 +27,7 @@
 <label>Room
 <select name="room"><option value="">All rooms</option>
 <option th:each="r : ${catalogue}" th:value="${r.id}" th:selected="${r.id == selected}" th:text="${r.name}"></option></select></label>
+<label>Minimum seats <input type="number" name="capacity" min="1" placeholder="Any" th:value="${minimum}"/></label>
 <button>Show schedule</button>
 </form>
 <section id="reserve" th:if="${chosen != null}">
@@ -40,7 +41,7 @@
 </form>
 </section>
 <p class="legend">Select a free time · <b>Free</b> · <em>Booked</em> · Unavailable</p>
-<p th:if="${rooms.isEmpty()}">No rooms available.</p>
+<p th:if="${rooms.isEmpty()}">No rooms available. <a th:href="@{/schedule(date=${day})}">Clear filters</a></p>
 <section class="room" th:each="r : ${rooms}">
 <h2 th:text="${r.name}"></h2>
 <span th:text="|${r.building} · ${r.capacity} seats|"></span>
@@ -49,7 +50,7 @@
 <div class="slots">
 <th:block th:each="t : ${times}" th:with="busy=${taken.contains(r.id + '/' + t)},free=${!busy and day.atTime(t).isAfter(now) and (!r.restricted or viewer.staff())}">
 <a th:if="${free}"
-   th:href="@{/schedule(date=${day},room=${r.id},start=${t})}+'#reserve'" th:text="${t}"></a>
+   th:href="@{/schedule(date=${day},room=${r.id},start=${t},capacity=${minimum})}+'#reserve'" th:text="${t}"></a>
 <span th:classappend="${busy} ? 'busy'" th:unless="${free}" th:text="${t}"></span>
 </th:block>
 </div>

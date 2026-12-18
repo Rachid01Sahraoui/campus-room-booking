@@ -17,6 +17,7 @@ record Schedule(Rooms rooms, Clock clock, Bookings bookings) {
     String index(Model model, @ModelAttribute("viewer") User viewer,
                  @RequestParam(required=false) LocalDate date,
                  @RequestParam(required=false) Long room,
+                 @RequestParam(required=false) Integer capacity,
                  @RequestParam(required=false) LocalTime start) {
         var now = LocalDateTime.now(clock);
         var dates = now.toLocalDate().datesUntil(now.toLocalDate().plusDays(Slots.HORIZON + 1))
@@ -25,8 +26,12 @@ record Schedule(Rooms rooms, Clock clock, Bookings bookings) {
             .filter(d -> d.atTime(Slots.CLOSE.minusMinutes(30)).isAfter(now)).findFirst().orElseThrow();
         if (!dates.contains(day)) throw invalid();
         var all = rooms.findAll();
-        var visible = all.stream().filter(r -> room == null || r.getId().equals(room)).toList();
-        if (room != null && visible.isEmpty()) throw invalid();
+        if (capacity != null && capacity < 1)
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Minimum seats must be positive.");
+        if (room != null && all.stream().noneMatch(r -> r.getId().equals(room))) throw invalid();
+        var visible = all.stream().filter(r -> room == null || r.getId().equals(room))
+            .filter(r -> capacity == null || r.getCapacity() >= capacity).toList();
+        model.addAttribute("minimum", capacity);
         model.addAttribute("catalogue", all);
         model.addAttribute("rooms", visible);
         model.addAttribute("selected", room);
@@ -43,7 +48,7 @@ record Schedule(Rooms rooms, Clock clock, Bookings bookings) {
                     taken.add(b.getRoom().getId() + "/" + t);
         model.addAttribute("taken", taken);
         if (start != null) {
-            if (room == null || (visible.getFirst().isRestricted() && !viewer.staff())) throw invalid();
+            if (room == null || visible.isEmpty() || (visible.getFirst().isRestricted() && !viewer.staff())) throw invalid();
             var ends = IntStream.rangeClosed(1, 8).mapToObj(i -> start.plusMinutes(i * 30L))
                 .filter(end -> Slots.valid(day, start, end, now))
                 .filter(end -> active.stream().noneMatch(b -> b.overlaps(room, start, end))).toList();
